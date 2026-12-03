@@ -43,3 +43,14 @@ Initial yellow-flag detection model trained. More images and testing are needed 
 - Detect blue flags.
 - Expand the dataset.
 - Evaluate model performance on unseen images.
+
+### Day 5 – Multi-Class F1 Flag Detection
+- Expanded the dataset to four flag classes.
+- Yellow flag – Class ID 0.
+- Red flag – Class ID 1.
+- Green flag – Class ID 2.
+- Blue flag – Class ID 3.
+- Annotated images using YOLO format.
+- Trained a four-class YOLO model for 50 epochs.
+- Tested all four flag colours.
+- Achieved successful individual test detections.
