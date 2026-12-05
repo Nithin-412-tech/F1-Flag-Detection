@@ -64,3 +64,13 @@ Initial yellow-flag detection model trained. More images and testing are needed 
 - Tested the model on 8 previously unseen images.
 - Successfully detected Yellow, Red, Green and Blue flags.
 - Evaluated predictions using a 0.25 confidence threshold.
+
+### Day 7 – F1 Video Flag Detection
+
+- Used OpenCV to read and analyse F1 racing videos.
+- Extracted video properties such as FPS, resolution and frame count.
+- Processed video frames using the trained YOLO model.
+- Detected Yellow flags in video frames.
+- Tested negative video footage with no visible flags.
+- Generated an output video with bounding boxes.
+- Saved processed video results locally.
