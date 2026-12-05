@@ -53,4 +53,14 @@ Initial yellow-flag detection model trained. More images and testing are needed 
 - Annotated images using YOLO format.
 - Trained a four-class YOLO model for 50 epochs.
 - Tested all four flag colours.
-- Achieved successful individual test detections.
+- Achieved successful individual test detections.  
+
+### Day 6 – Dataset Expansion and Model Evaluation
+
+- Expanded the dataset to 140 images.
+- Prepared 30 training and 5 validation images per flag class.
+- Annotated all images using YOLO format.
+- Trained an improved four-class YOLO model.
+- Tested the model on 8 previously unseen images.
+- Successfully detected Yellow, Red, Green and Blue flags.
+- Evaluated predictions using a 0.25 confidence threshold.
