@@ -74,3 +74,14 @@ Initial yellow-flag detection model trained. More images and testing are needed 
 - Tested negative video footage with no visible flags.
 - Generated an output video with bounding boxes.
 - Saved processed video results locally.
+
+### Day 8 – Model Evaluation and False Positive Analysis
+
+- Evaluated the four-class YOLO model using different confidence thresholds.
+- Compared predictions at 0.25, 0.50 and 0.75 confidence.
+- Analysed 300 video frames.
+- Compared detection counts across confidence thresholds.
+- Identified false positive detections.
+- Found orange marshal uniforms incorrectly classified as Red flags.
+- Found yellow racing car details incorrectly classified as Yellow flags.
+- Identified hard-negative training as a future improvement.
