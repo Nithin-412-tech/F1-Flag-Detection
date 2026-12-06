@@ -136,3 +136,37 @@ Initial yellow-flag detection model trained. More images and testing are needed 
 - Video-based comparison against the Day 9 model is the next step.
 
 **Note:** Validation metrics are based on a relatively small dataset and do not guarantee reliable performance on unseen real-world F1 footage. Further video testing is required.
+## Day 11 – Model Comparison and False-Positive Analysis
+
+- Created `src/day11_compare.py` to compare the Day 9 and Day 10 YOLO models.
+- Tested both models on the same negative Turkish GP video and positive Yellow Flag video.
+- Used a confidence threshold of 0.25.
+- Analysed the first 10 seconds of each video, processing every second frame.
+- Generated annotated comparison videos and a CSV report.
+
+**Negative Video – Turkish GP**
+
+| Metric | Day 9 | Day 10 |
+|---|---:|---:|
+| Frames checked | 300 | 300 |
+| Frames with detections | 2 | 32 |
+| Total detections | 2 | 32 |
+| Main predicted class | Blue | Red |
+
+**Positive Video – Yellow Flag**
+
+| Metric | Day 9 | Day 10 |
+|---|---:|---:|
+| Frames checked | 150 | 150 |
+| Frames with detections | 26 | 29 |
+| Total detections | 29 | 34 |
+
+**Key Findings**
+
+- Day 9 produced fewer false detections on the Turkish GP negative video.
+- Day 10 incorrectly detected red car bodywork as red flags.
+- Visual inspection identified a false-positive problem with the Day 10 model.
+- Day 9 was retained as the current baseline model.
+- Both trained models were preserved for future evaluation.
+
+**Conclusion:** Additional negative training images did not improve performance on this test video. Further evaluation using different F1 footage is required before selecting a better model.
