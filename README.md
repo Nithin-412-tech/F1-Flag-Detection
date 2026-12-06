@@ -85,3 +85,54 @@ Initial yellow-flag detection model trained. More images and testing are needed 
 - Found orange marshal uniforms incorrectly classified as Red flags.
 - Found yellow racing car details incorrectly classified as Yellow flags.
 - Identified hard-negative training as a future improvement.
+## Day 9 – Hard-Negative Training
+
+- Added 25 negative images (20 training and 5 validation).
+- Included empty YOLO label files for all negative images.
+- Combined negative images with the existing four-class F1 flag dataset.
+- Fine-tuned the Day 6 model using the expanded dataset.
+- Focused on reducing false detections of objects that resemble F1 flags.
+
+**Training Configuration:**
+- Model: YOLOv8n
+- Epochs: 50
+- Image size: 640 × 640
+- Batch size: 2
+- Training device: CPU
+
+**Validation Results:**
+- Precision: 97.7%
+- Recall: 100%
+- mAP50: 100%
+- mAP50-95: 83.3%
+
+- Tested the Day 9 model on F1 racing videos.
+- Identified false detections involving sponsor advertisements and car details.
+- Found that additional targeted negative examples were needed to improve reliability.
+
+## Day 10 – Targeted Hard-Negative Training
+
+- Added another 25 targeted negative images (20 training and 5 validation).
+- Focused on sponsor advertisements, red and yellow car bodywork, orange marshal uniforms, pit lanes and trackside scenes.
+- Created matching empty YOLO label files for all negative images.
+- Fine-tuned the Day 9 best model using the expanded dataset.
+- Preserved previous training runs for model comparison.
+
+**Training Configuration:**
+- Model: YOLOv8n (fine-tuned from Day 9 best model)
+- Epochs: 50
+- Image size: 640 × 640
+- Batch size: 2
+- Training device: CPU
+
+**Validation Results:**
+- Precision: 98.17%
+- Recall: 100%
+- mAP50: 100%
+- mAP50-95: 82.01%
+
+- Successfully completed targeted hard-negative training.
+- Saved the best model for further evaluation.
+- Video-based comparison against the Day 9 model is the next step.
+
+**Note:** Validation metrics are based on a relatively small dataset and do not guarantee reliable performance on unseen real-world F1 footage. Further video testing is required.
