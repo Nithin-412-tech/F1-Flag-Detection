@@ -170,3 +170,4 @@ Initial yellow-flag detection model trained. More images and testing are needed 
 - Both trained models were preserved for future evaluation.
 
 **Conclusion:** Additional negative training images did not improve performance on this test video. Further evaluation using different F1 footage is required before selecting a better model.
+
