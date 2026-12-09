@@ -171,3 +171,129 @@ Initial yellow-flag detection model trained. More images and testing are needed 
 
 **Conclusion:** Additional negative training images did not improve performance on this test video. Further evaluation using different F1 footage is required before selecting a better model.
 
+## Day 12 – Cross-Sport Flag Detection Testing (MotoGP)
+
+- Selected 2020 Austrian GP MotoGP footage for cross-sport testing.
+- Video resolution: 1328 × 680.
+- Frame rate: 30 FPS.
+- Duration: 23.6 seconds.
+- Total frames: 708.
+- Created `src/day12_motogp_test.py`.
+- Compared Day 9 and Day 10 models using confidence threshold 0.25.
+- Processed every third frame, evaluating 236 frames per model.
+- Generated annotated prediction videos and a CSV comparison report.
+
+**Day 12 Model Comparison Results**
+
+| Metric | Day 9 | Day 10 |
+|---|---:|---:|
+| Frames checked | 236 | 236 |
+| Frames with detections | 11 | 4 |
+| Total detections | 12 | 4 |
+| Predicted class | Green | Blue |
+| Yellow flag detected | No | No |
+
+**Key Findings**
+- Day 9 incorrectly detected green road borders.
+- Day 10 incorrectly detected a blue safety wall.
+- Neither model detected the visible yellow flag.
+- Identified cross-sport generalisation challenges.
+
+**Conclusion:** The F1-trained models struggled to recognise physical flags in MotoGP footage. Further dataset improvement was required.
+
+## Day 13 – Cross-Sport Learning and Model Evaluation
+
+### Dataset Preparation
+- Extracted 29 frames from the MotoGP video between 6 and 20 seconds.
+- Annotated the frames using Make Sense with Yellow class ID 0.
+- Selected 8 representative images with matching YOLO labels.
+- Added the 8 images and labels to the training dataset.
+
+### Model Training
+- Fine-tuned the Day 9 baseline model using YOLOv8n.
+- Configured 30 epochs, image size 640 × 640 and batch size 2.
+- Training stopped early at epoch 10 because validation performance did not improve.
+- Best model was saved from epoch 2.
+
+**Validation Results**
+- Precision: 96.8%
+- Recall: 99.6%
+- mAP50: 100%
+- mAP50-95: 82.2%
+
+### Model Evaluation
+
+Created `src/day13_test.py` to compare Day 9 and Day 13 on the Turkish GP negative video and Yellow Flag positive video.
+
+**Turkish GP – Negative Video**
+
+| Metric | Day 9 | Day 13 |
+|---|---:|---:|
+| Frames checked | 300 | 300 |
+| Frames with detections | 2 | 75 |
+| Total detections | 2 | 75 |
+
+**Yellow Flag – Positive Video**
+
+| Metric | Day 9 | Day 13 |
+|---|---:|---:|
+| Frames checked | 150 | 150 |
+| Frames with detections | 26 | 85 |
+| Total detections | 29 | 93 |
+| Yellow detections | 10 | 64 |
+| Red detections | 12 | 7 |
+| Green detections | 7 | 22 |
+
+### Additional Diagnostics
+- Created a MotoGP prediction preview.
+- Inspected all 8 bounding-box annotations.
+- Created confidence diagnostic tests at 0.25, 0.10, 0.05 and 0.01.
+- Found that the model produced zero detections at confidence 0.25 and 0.10 on the eight added training images.
+- Found only weak predictions at lower confidence thresholds.
+- Identified false detections involving grass, road borders and trackside objects.
+- Preserved Day 9 as the current baseline model.
+
+**Conclusion:** Cross-sport training increased some Yellow predictions but did not produce reliable flag detection. Further dataset improvement is required.
+
+## Day 14 – Dataset Quality Audit and Improvement
+
+### Dataset Audit
+- Created `src/day14_dataset_audit.py`.
+- Checked image-label matching, class IDs, bounding-box coordinates and empty negative labels.
+- Created `src/day14_negative_review.py` to generate contact sheets.
+- Visually inspected racing cars, sponsor advertisements, marshals, barriers, garages, crowds and trackside scenes.
+
+### Duplicate Detection and Removal
+- Created `src/day14_check_duplicates.py` using image hashing.
+- Identified two possible visual duplicate pairs between training and validation.
+- Manually inspected and confirmed that three images represented the same picture.
+- Kept `yellow2.jpg` in training.
+- Moved `yellow5.jpg` and `yellow9.jpg`, with their matching label files, into a local backup folder.
+- Removed the duplicate copies from the active dataset.
+
+### Final Dataset Audit
+
+| Metric | Training | Validation |
+|---|---:|---:|
+| Images | 189 | 34 |
+| Label files | 189 | 34 |
+| Yellow boxes | 37 | 4 |
+| Red boxes | 30 | 5 |
+| Green boxes | 30 | 5 |
+| Blue boxes | 30 | 5 |
+| Empty negative labels | 62 | 15 |
+| Invalid annotation lines | 0 | 0 |
+
+- Confirmed that all remaining images have matching label files.
+- Confirmed that no invalid YOLO annotation lines remain.
+- Preserved previously trained models and training history.
+
+**Conclusion:** Dataset structure and annotation formatting were verified. Duplicate images were removed from the active dataset. Additional independent Yellow validation images and more diverse hard-negative examples are still needed.
+
+**Next Improvement Priorities**
+- Add independent Yellow flag validation images.
+- Add more green grass and road-border negatives.
+- Add blue safety barriers and trackside wall negatives.
+- Improve visual distinction between physical flags and similarly coloured objects.
+
+*Note: Day 14 focused on dataset inspection and cleanup. No new model training was performed during this phase.*
