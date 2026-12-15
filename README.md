@@ -297,3 +297,41 @@ Created `src/day13_test.py` to compare Day 9 and Day 13 on the Turkish GP negati
 - Improve visual distinction between physical flags and similarly coloured objects.
 
 *Note: Day 14 focused on dataset inspection and cleanup. No new model training was performed during this phase.*
+## Project Progress: Days 15–18
+
+### Day 15 – Real Motorsport Image Collection
+- Developed scripts for collecting real motorsport images.
+- Created contact sheets for visual inspection.
+- Reviewed image candidates and category relevance.
+
+### Day 16 – Negative Dataset Preparation
+- Collected 50 negative images across five categories:
+  - Blue barriers
+  - Green grass
+  - Green track borders
+  - Red and yellow cars
+  - Sponsor advertisements
+- Split: 40 training and 10 validation images.
+- Created empty YOLO annotation files.
+- Performed image integrity and duplicate checks.
+- Verified dataset integration.
+
+### Day 17 – YOLO Training with GPU
+- Trained YOLOv8n using four flag classes: Yellow, Red, Green and Blue.
+- Integrated 50 negative samples.
+- Enabled CUDA acceleration using NVIDIA RTX 4060 Laptop GPU.
+- Training completed with early stopping.
+
+**Validation results:**
+- Precision: 0.930
+- Recall: 1.000
+- mAP50: 1.000
+- mAP50–95: 0.844
+
+### Day 18 – Real-World Video Testing
+- Tested the trained model on Turkish GP 2021 footage.
+- Tested yellow flag detection.
+- Tested Austrian MotoGP 2020 footage.
+- Reviewed detection performance and false-positive behaviour.
+
+*Note: Validation metrics are preliminary because the validation set contains 44 images and 19 labelled instances. Further testing on independent race footage is ongoing.*
