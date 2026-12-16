@@ -335,3 +335,29 @@ Created `src/day13_test.py` to compare Day 9 and Day 13 on the Turkish GP negati
 - Reviewed detection performance and false-positive behaviour.
 
 *Note: Validation metrics are preliminary because the validation set contains 44 images and 19 labelled instances. Further testing on independent race footage is ongoing.*
+
+## Project Progress: Days 19–20
+
+### Day 19 – Model Evaluation
+- Reviewed YOLO confusion matrix and validation predictions.
+- Investigated Green flag localization performance.
+- Identified duplicate images within training and validation splits.
+- Inspected positive and negative predictions.
+
+### Day 20 – Hard Negative Learning
+- Extracted false-positive examples from F1 video footage.
+- Collected 12 people-related hard-negative images.
+- Integrated negative images with empty YOLO annotations.
+- Fine-tuned the existing GPU-trained YOLOv8n model.
+- Used NVIDIA RTX 4060 GPU acceleration.
+
+### Video Detection Improvements
+- Added temporal detection confirmation.
+- Improved bounding-box tracking.
+- Added flag confidence and timestamp logging.
+- Tested the model on real F1 video footage.
+
+### Current Limitations
+- Red false-positive detections remain.
+- Some genuine red flags are missed.
+- Further positive dataset improvements and model evaluation are required.

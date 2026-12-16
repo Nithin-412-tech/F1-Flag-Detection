@@ -9,3 +9,13 @@ results/
 *.zip
 *.cache
 videos/
+
+# Day 19-20 local review files
+/day20_hard_negative_candidates/
+/day20_hard_negative_review/
+/day20_people_contact_sheet.jpg
+/day19_green_review.jpg
+
+# Day 20 training samples (retain locally)
+/datasets/images/train/people_hn_*.jpg
+/datasets/labels/train/people_hn_*.txt

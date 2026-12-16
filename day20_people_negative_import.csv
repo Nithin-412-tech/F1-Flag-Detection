@@ -1,0 +1,13 @@
+Original,Training_image,Training_label,Width,Height,Annotation
+person_01.jpg,people_hn_01.jpg,people_hn_01.txt,2000,1335,EMPTY_NEGATIVE
+person_02.jpg,people_hn_02.jpg,people_hn_02.txt,1024,683,EMPTY_NEGATIVE
+person_04.jpg,people_hn_03.jpg,people_hn_03.txt,1557,1001,EMPTY_NEGATIVE
+person_05.jpg,people_hn_04.jpg,people_hn_04.txt,1200,800,EMPTY_NEGATIVE
+person_06.jpg,people_hn_05.jpg,people_hn_05.txt,1920,1080,EMPTY_NEGATIVE
+person_08.jpg,people_hn_06.jpg,people_hn_06.txt,3840,2868,EMPTY_NEGATIVE
+person_09.jpg,people_hn_07.jpg,people_hn_07.txt,1200,799,EMPTY_NEGATIVE
+person_10.jpg,people_hn_08.jpg,people_hn_08.txt,2048,1363,EMPTY_NEGATIVE
+person_12.jpg,people_hn_09.jpg,people_hn_09.txt,1500,1272,EMPTY_NEGATIVE
+person_13.jpg,people_hn_10.jpg,people_hn_10.txt,2048,1365,EMPTY_NEGATIVE
+person_14.jpg,people_hn_11.jpg,people_hn_11.txt,1200,799,EMPTY_NEGATIVE
+person_15.jpg,people_hn_12.jpg,people_hn_12.txt,3183,1791,EMPTY_NEGATIVE
