@@ -361,3 +361,85 @@ Created `src/day13_test.py` to compare Day 9 and Day 13 on the Turkish GP negati
 - Red false-positive detections remain.
 - Some genuine red flags are missed.
 - Further positive dataset improvements and model evaluation are required.
+## Project Progress: Days 21–22
+
+### Day 21 – Red Flag False Detection Analysis
+
+**Objective:** Identify and investigate false red-flag detections from the Day 20 video testing.
+
+**Activities Completed:**
+- Analysed the Day 20 detection event CSV file.
+- Investigated suspicious red-flag detections in the output video.
+- Inspected extracted video frames around the false detection timestamps.
+- Created and reviewed hard-negative candidate images.
+- Identified non-flag objects being incorrectly classified as red flags.
+- Investigated confusion involving marshal clothing, pit boards, trackside objects and advertising boards.
+- Compared similar consecutive frames to identify duplicate examples.
+- Selected representative images for further dataset correction.
+
+**Key Findings:**
+- A black pit board displaying the number 9 was incorrectly identified as a red flag.
+- The model still struggles to distinguish certain red-coloured objects from actual racing flags.
+- Further hard-negative examples are required to improve classification reliability.
+
+### Day 22 – Red Flag Annotation Review and Dataset Correction
+
+**1. Red Annotation Review**
+
+- Executed `day22_red_annotation_review.py`.
+- Generated seven annotation review contact sheets.
+- Reviewed 47 training images containing red annotations.
+- Reviewed 8 validation images containing red annotations.
+- The review script reported zero annotation-format errors.
+- Visually inspected bounding-box placement.
+- No obvious systematic annotation problem was identified.
+
+**2. Dataset Configuration**
+
+Verified the four-class YOLO configuration:
+
+| Class ID | Flag |
+|---|---|
+| 0 | Yellow |
+| 1 | Red |
+| 2 | Green |
+| 3 | Blue |
+
+- Inspected the Day 22 training image list.
+- Confirmed that it contains 244 image paths.
+- Verified that the list includes images from other flag classes, helping retain multi-class training data.
+
+**3. Hard-Negative Dataset Preparation**
+
+- Identified a false red detection involving a black pit board displaying the number 9.
+- Selected one representative image to avoid duplicate samples.
+- Added the image to the training dataset as a negative example.
+- Created an empty YOLO annotation file.
+- Updated the Day 22 training image list.
+
+Files added:
+
+```text
+datasets/images/train/negative_pitboard_9.jpg
+datasets/labels/train/negative_pitboard_9.txt
+```
+
+**4. Training Status**
+
+- Existing trained model weights have been preserved.
+- The new negative example was successfully added.
+- The Day 22 fine-tuning script still needs implementation.
+- Model retraining has not yet been performed.
+- Further negative-image collection and dataset verification are required.
+
+### Upcoming Tasks
+
+1. Collect additional hard-negative images.
+2. Remove duplicate and unnecessary samples.
+3. Complete the Day 22 fine-tuning script.
+4. Verify training and validation datasets.
+5. Fine-tune the existing YOLO model.
+6. Evaluate red-flag detection performance.
+7. Compare results across Yellow, Red, Green and Blue classes.
+
+**Current Objective:** Reduce false red-flag detections while preserving the detection performance of all four flag classes.

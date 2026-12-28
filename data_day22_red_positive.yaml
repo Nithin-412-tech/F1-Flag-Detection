@@ -1,0 +1,8 @@
+path: C:/Users/baldu/Desktop/F1 flag detection/datasets
+train: C:/Users/baldu/Desktop/F1 flag detection/datasets/day22_train_red_positive.txt
+val: images/val
+names:
+  0: Yellow
+  1: Red
+  2: Green
+  3: Blue
